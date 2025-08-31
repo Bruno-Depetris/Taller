@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clientes</title>
+  <link rel="stylesheet" href="../../public/stile.css">
+  </head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/api/repuestos">Repuestos</a></li>
+      <li><a href="/api/clientes">Clientes</a></li> <!-- si agregas esta ruta -->
+      <li><a href="/api/servicios">Servicios</a></li> <!-- si agregas esta ruta -->
+      <li><a href="/api/reparaciones">Reparaciones</a></li> <!-- si agregas esta ruta -->
+    </ul>
+  </nav>
+
+  <div class="contenedor">
+    <h1>Clientes</h1>
+    <p>Gestiona la informacion de los clientes aqui.</p>
+
+    <table>
+        <thead>
+            <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Telefono</th>
+            <th>Editar</th>
+            <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody id="clientes-body">
+            <!-- Los datos de los clientes se cargaran aqui -->
+        </tbody>
+    </table>
+
+    <button>Agregar Cliente</button>
+  </div>
+
+  <script src="../js/clientes.js"></script>
+</body>
+</html>

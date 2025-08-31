@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Aplicacion Taller</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#" data-page="clientes">Clientes</a></li>
+      <li><a href="#" data-page="repuestos">Repuestos</a></li>
+    </ul>
+  </nav>
+
+  <div class="contenedor">
+    <h1>Bienvenido a la Aplicacion Taller</h1>
+    <p>Seleccione una opción del menú para comenzar.</p>
+  </div>
+
+  <script>
+    const contenedor = document.querySelector('.contenedor');
+
+    // Funciones para cargar datos desde la API
+    async function cargarClientes() {
+      try {
+        const res = await fetch('/api/clientes');
+        const data = await res.json();
+        contenedor.innerHTML = '<h2>Clientes</h2>';
+        data.forEach(c => {
+          const div = document.createElement('div');
+          div.textContent = `${c.nombre} - ${c.apellido}`;
+          contenedor.appendChild(div);
+        });
+      } catch (err) {
+        contenedor.innerHTML = '<p>Error cargando clientes</p>';
+        console.error(err);
+      }
+    }
+
+    async function cargarRepuestos() {
+      try {
+        const res = await fetch('/api/repuestos');
+        const data = await res.json();
+        contenedor.innerHTML = '<h2>Repuestos</h2>';
+        data.forEach(r => {
+          const div = document.createElement('div');
+          div.textContent = `${r.nombre} - $${r.precio}`;
+          contenedor.appendChild(div);
+        });
+      } catch (err) {
+        contenedor.innerHTML = '<p>Error cargando repuestos</p>';
+        console.error(err);
+      }
+    }
+
+    // Event listeners del nav
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = link.getAttribute('data-page');
+        if(page === 'clientes') cargarClientes();
+        if(page === 'repuestos') cargarRepuestos();
+      });
+    });
+  </script>
+</body>
+</html>

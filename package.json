@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "express": "^5.1.0",
+    "node": "^22.19.0",
+    "node-fetch": "^2.7.0",
+    "nodemon": "^3.1.10"
+  },
+  "name": "taller",
+  "version": "1.0.0",
+  "description": "aplicacion de tallera para gerardo",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "author": "bruno depetris",
+  "license": "ISC",
+  "keywords": []
+}
